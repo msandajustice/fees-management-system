@@ -43,7 +43,7 @@ def display_fees_details():
     else:
         print("\nYOU HAVE A FEES BALANCE TO SQUARE")
     
-student_name = input("Enter Student Name: ").strip().title()
+student_name = input("\nEnter Student Name: ").strip().title()
 while student_name == "":
     print("Name cannot be Empty")
     student_name = input("Enter Student Name: ").strip().title()
@@ -59,7 +59,7 @@ while school_fees <= 0:
     school_fees = float(input("Enter School Fees Amount: "))
 
 register_student(student_name, regnumber, school_fees)
-print("STUDENT SUCCESSSFULLY REGISTERED")
+print("\nSTUDENT SUCCESSSFULLY REGISTERED")
 
 #----------------------main program------------------------
 
@@ -73,21 +73,21 @@ while True:
     print("3. Check Fees Balance")
     print("4. Exit")
 
-    choice = int(input("Select Your Choice: "))
+    choice = int(input("\nSelect Your Choice: "))
 
     if choice == 1:
         fees_payment = float(input("Enter Amount to pay: "))
         if make_payment(fees_payment):
-            print("PAYMENT SUCCESSFULLY DONE")
+            print("\nPAYMENT SUCCESSFULLY DONE")
             print("Total Amount Paid: MWK", f"{student['payment']:,.2f}")
             print("Fees Balance:", f"{student['balance']:,.2f}")
             print("Successful Payment No:", payment_count)
 
             if student["balance"] == 0:
-                print("FEES PAYMENT SUCCESSFULLY COMPLETED")            
+                print("\nFEES PAYMENT SUCCESSFULLY COMPLETED")            
 
         else:
-            print("INVALID INPUT")
+            print("\nINVALID INPUT")
             print("Your fees balance is: MWK", f"{student['balance']:,.2f}")    
             
     elif choice == 2:
@@ -96,18 +96,21 @@ while True:
             display_fees_details()
 
         else:
-            print("No student found matched with your reg number")
+            print("\nNo student found matched with your reg number")
 
     elif choice == 3:
-        reg_num = input("\nEnter Student Registration Number: ")
+        reg_num = input("Enter Student Registration Number: ")
         if reg_num == student["reg_number"]:
-            print("Student Name:", student["name"])
-            print("Fees Balance:", student["balance"])
+            print("\nStudent Name:", student["name"])
+            print("Fees Balance:", f"{student['balance']:,.2f}")
+
+        else:
+            print("\nNo student found matched with your reg number")
 
     elif choice == 4:
-        print("GOODBY!")
+        print("\nGOODBYE!")
         break
     else:
-        print("INVALID SELECTION")
+        print("\nINVALID SELECTION")
 
         
